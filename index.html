@@ -1,153 +1,263 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="观看 S1-01 六人小镇的历史回放。">
-  <title>六人小镇观察站</title>
-  <style>
-    *{box-sizing:border-box}body{margin:0;background:#101c19;color:#eff6e9;font:1rem/1.5 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:clamp(1rem,4vw,3rem)}h1,h2,p{margin:0}header{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-bottom:1.4rem}h1{font-size:clamp(1.85rem,5vw,3rem);line-height:1.15}.meta{color:#b6cab9;margin-top:.4rem}.label{color:#b4edb8;font-size:.9rem;letter-spacing:.1em;margin-bottom:.35rem}time{font-variant-numeric:tabular-nums;font-size:1.2rem;font-weight:700}.layout{display:grid;grid-template-columns:1.45fr 1fr;gap:1rem}.panel{background:#192822;border:1px solid #3b5146;border-radius:1rem;padding:1rem;min-width:0}h2{font-size:1.14rem;margin-bottom:.7rem}.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;background:#22382c;padding:.55rem;border-radius:.7rem}.place{min-height:7rem;background:#293f33;border:1px solid #496551;border-radius:.55rem;padding:.45rem;min-width:0}.place strong{display:block;color:#d3e8d3}.place[data-place="广场"]{grid-column:span 2}.tokens{display:flex;flex-wrap:wrap;gap:.25rem;margin-top:.35rem}.tokens button{min-width:2rem;padding:.25rem .4rem;background:#cbecd1;color:#102018;font-weight:800}.tokens .chosen{background:#ffd68e}.controls{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap;margin-top:1rem}.nav{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.7rem}button,select{font:inherit;color:inherit;background:#293e33;border:1px solid #567661;border-radius:.4rem;padding:.4rem .6rem;cursor:pointer}button[aria-pressed="true"]{background:#b4edb8;color:#142119}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:2px solid #ffd68e;outline-offset:2px}input[type="range"]{width:100%;margin:.75rem 0 0;accent-color:#b4edb8}.person{border-top:1px solid #3b5146;padding:.45rem 0}.person b{display:block}.person p{color:#c0d2c3;font-size:.9rem}.meters{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.metric{font-size:.85rem}.track{display:block;background:#344a3c;height:.36rem;border-radius:1rem;overflow:hidden}.track i{display:block;height:100%;background:#b4edb8}.track.mood i{background:#ffb594}.legend{font-size:.86rem;color:#c0d2c3;margin-top:.75rem}.error{color:#ffd68e}@media(max-width:720px){.layout{grid-template-columns:1fr}.place{min-height:5rem}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="观看六位虚拟居民在河岸小镇的生活回放，了解智脑的自主行为研究。">
+<title>智脑实验小镇</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101a17;color:#f4f0df;font:1rem/1.75 system-ui,sans-serif}main{width:min(1180px,100%);margin:auto;padding:clamp(1rem,4vw,3rem)}header{display:flex;justify-content:space-between;gap:1rem;align-items:end;flex-wrap:wrap;margin-bottom:1.2rem}h1,h2,p{margin:0}h1{font-size:clamp(2.1rem,6vw,4rem);line-height:1.12;letter-spacing:.02em}h2{font-size:clamp(1.2rem,3vw,1.65rem);line-height:1.3}.kicker{color:#b7d49e;letter-spacing:.12em;font-size:.9rem;margin-bottom:.35rem}.subtitle,.caption{color:#c0cabb}.subtitle{margin-top:.45rem}.clock{font-size:1.25rem;font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums}.player{border:1px solid #455b50;border-radius:1rem;overflow:hidden;background:#1b2a24}.screen{position:relative;background:#294436;overflow:hidden}.screen canvas{display:block;width:100%;height:auto;aspect-ratio:12/7}.scene-note{position:absolute;top:.55rem;left:.55rem;pointer-events:none;padding:.17rem .55rem;background:#12241de8;color:#f8f2df;border-radius:.4rem;font-size:.86rem}.controls{display:grid;gap:.7rem;padding:.8rem 1rem 1rem}.row,.buttons{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}.row{justify-content:space-between}.timeline{display:flex;gap:.75rem;align-items:center}.timeline input{width:100%;min-width:4rem;accent-color:#eec27b}.caption{font-size:.89rem}.caption span{white-space:nowrap}.subtitle,#status,#person-caption{min-height:1.5em}button,select{background:#273c32;border:1px solid #587464;border-radius:.4rem;color:inherit;font:inherit;line-height:1.25;padding:.4rem .6rem;cursor:pointer}button[aria-pressed=true],#play{background:#eec27b;color:#242117;border-color:#eec27b;font-weight:750}button:disabled{opacity:.55;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #eec27b;outline-offset:2px}.story{max-width:740px;margin:clamp(2rem,7vw,5rem) auto 1rem}.story p{color:#dfdfd0;margin:.8rem 0}.story>p:first-child{font-size:1.14rem}.story h2{margin-top:2rem}.story strong{color:#fff5dc}.key{color:#aadcaa}.mood{color:#ffc6a4}.error{color:#ffd68e}@media(max-width:550px){.screen canvas{aspect-ratio:12/8;object-fit:fill}.row{align-items:flex-start}.timeline{gap:.4rem}.caption{font-size:.82rem}}
+</style>
 </head>
 <body><main>
-  <header><div><p class="label">S1-01 · 历史回放</p><h1>六人小镇观察站</h1><p class="meta">从模拟 14:00 到次日 13:30</p></div><time id="time">正在载入</time></header>
-  <div class="layout">
-    <section class="panel" aria-labelledby="map-title">
-      <h2 id="map-title">小镇示意图</h2>
-      <div class="map" id="map"></div>
-      <div class="controls">
-        <button id="play" disabled>播放</button><button id="back" aria-label="上一帧" disabled>上一帧</button><button id="next" aria-label="下一帧" disabled>下一帧</button>
-        <label>速度 <select id="speed"><option value="1100">1×</option><option value="550">2×</option><option value="275">4×</option></select></label>
-      </div>
-      <input id="seek" type="range" min="0" max="47" value="0" aria-label="回放进度" disabled>
-      <p id="status" class="legend" role="status"></p>
-    </section>
-    <section class="panel" aria-labelledby="people-title">
-      <h2 id="people-title">居民视角</h2><div class="nav" id="views"></div><div id="people"></div>
-      <p class="legend">健康为 0 至 100，情绪为 −100 至 +100。视角与回放速度只影响当前页面。</p>
-    </section>
+<header>
+  <div><p class="kicker">S1-01 · 六人历史回放</p><h1>智脑实验小镇</h1><p class="subtitle">沿着河岸，看看六位居民怎样度过一天。</p></div>
+  <time class="clock" id="time">正在载入</time>
+</header>
+<section class="player" aria-label="六人小镇游戏画面">
+  <div class="screen">
+    <canvas id="scene" width="1200" height="700">此浏览器不支持小镇画面。</canvas>
+    <span class="scene-note">游戏画面 · 档案重现</span>
   </div>
+  <div class="controls">
+    <div class="row"><div class="buttons">
+      <button id="play" type="button" disabled>播放</button>
+      <button id="wide" type="button" aria-pressed="true">全景</button>
+      <button id="street" type="button" aria-pressed="false">街道</button>
+      <label>视角 <select id="resident"><option value="">全镇</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></label>
+    </div><div class="buttons">
+      <button id="back" type="button" disabled>上一帧</button><button id="next" type="button" disabled>下一帧</button>
+      <label>速度 <select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+    </div></div>
+    <div class="timeline"><span>14:00</span><input id="seek" type="range" min="0" max="47" value="0" aria-label="回放进度" disabled><span>次日 13:30</span></div>
+    <div class="row caption"><span id="status" role="status"></span><span id="person-caption"></span><span><b class="key">健康</b> 0–100 · <b class="mood">情绪</b> −100–+100</span></div>
+  </div>
+</section>
+<article class="story" aria-label="关于智脑实验小镇">
+  <p><strong>智脑实验小镇是为研究虚拟人的自主行为而建立的，也是智脑迈向通用人工智能（AGI）的实验基地。</strong>六位虚拟居民在同一个河岸小镇生活、工作和交往。我们想观察的是：当每位居民拥有自己的身心机制和生活经历，他会怎样决定下一步做什么，又会怎样因新的经历改变判断？</p>
+  <h2>它和游戏中的脚本式角色有什么区别？</h2>
+  <p><strong>区别在于，程序规定的是具体行为，还是行为怎样产生。</strong>脚本式角色可以被直接设定为「到了饭点就去饭店」。在智脑实验小镇，设计者定义居民怎样感知、产生需要、记住经历、估计后果和权衡选项。去不去饭店、什么时候去，由居民根据当时的身体状态、实际知道的情况和过去的经历作出选择。</p>
+  <p>比如，到了同一个饭点，一位居民可能还不饿，另一位已经饿了，却记得上次这个时段去饭店时没吃上。对他们来说，同一个时刻意味着不同的处境。有人可能继续工作，有人可能动身找饭，也有人暂时拿不定主意。世界负责确认结果：饭店有没有开门、当时还有没有饭、他最后有没有吃到。一次落空也能成为下一次判断的依据。</p>
+  <h2>为什么要为智脑建一座小镇？</h2>
+  <p><strong>小镇让智脑在持续发生的生活里接受检验。</strong>居民今天走过的路、遇到的人、听清的一句话，都可能影响明天的选择。这样的环境让我们可以追踪一条完整的过程：居民察觉了什么、怎样权衡、选择了什么、实际发生了什么，以及这次结果是否改变了他下一次的判断。</p>
+  <p>这正是小镇为智脑迈向 AGI 提供的实验条件。感知、记忆、预测、学习和行动可以放在同一个持续变化的世界里检验。现有六人实例已经接入部分生活行动的后果预测，以及日常交往经历对后续交流预期的影响。更长期的学习、关系变化和新行为怎样形成，仍在逐项研究。</p>
+  <h2>你可以在这里看到什么？</h2>
+  <p>首发页面展示一段<strong>六人小镇的历史回放</strong>。你可以切换全景和街道视角，沿时间轴跟随一位居民，也可以回到同一时刻，看看其他人各自在做什么。人物头顶的两条读数分别显示当时的健康和情绪。你可以自由选择观察谁，居民的行为由小镇运行时的个人身心机制产生。</p>
+  <p class="caption">画面根据档案中的场所与动作重现。帧间移动用于衔接场景。</p>
+</article>
 </main>
 <script type="application/json" id="replay-data">[{"frame":5020,"minute":840,"day":104,"people":[{"name":"A","place":"公园","action":"散步","health":75,"mood":7},{"name":"B","place":"饭店","action":"用餐","health":78,"mood":-20},{"name":"C","place":"公司","action":"前往饭店","health":85,"mood":-14},{"name":"D","place":"饭店","action":"用餐","health":80,"mood":-20},{"name":"E","place":"广场","action":"暂无记录","health":72,"mood":-35},{"name":"F","place":"广场","action":"暂无记录","health":78,"mood":-33}]},{"frame":5021,"minute":870,"day":104,"people":[{"name":"A","place":"公园","action":"散步","health":73,"mood":19},{"name":"B","place":"饭店","action":"交谈","health":76,"mood":-8},{"name":"C","place":"饭店","action":"用餐","health":83,"mood":-2},{"name":"D","place":"饭店","action":"交谈","health":78,"mood":-8},{"name":"E","place":"广场","action":"暂无记录","health":70,"mood":-35},{"name":"F","place":"广场","action":"暂无记录","health":76,"mood":-34}]},{"frame":5022,"minute":900,"day":104,"people":[{"name":"A","place":"公园","action":"暂无记录","health":71,"mood":7},{"name":"B","place":"饭店","action":"交谈","health":75,"mood":-6},{"name":"C","place":"饭店","action":"交谈","health":82,"mood":-4},{"name":"D","place":"饭店","action":"交谈","health":77,"mood":-5},{"name":"E","place":"广场","action":"暂无记录","health":68,"mood":-36},{"name":"F","place":"广场","action":"暂无记录","health":74,"mood":-34}]},{"frame":5023,"minute":930,"day":104,"people":[{"name":"A","place":"公园","action":"暂无记录","health":70,"mood":-5},{"name":"B","place":"饭店","action":"交谈","health":74,"mood":-6},{"name":"C","place":"饭店","action":"交谈","health":80,"mood":-5},{"name":"D","place":"饭店","action":"交谈","health":76,"mood":-6},{"name":"E","place":"广场","action":"暂无记录","health":66,"mood":-36},{"name":"F","place":"广场","action":"暂无记录","health":72,"mood":-35}]},{"frame":5024,"minute":960,"day":104,"people":[{"name":"A","place":"公园","action":"暂无记录","health":69,"mood":-7},{"name":"B","place":"饭店","action":"交谈","health":72,"mood":-7},{"name":"C","place":"饭店","action":"交谈","health":79,"mood":-5},{"name":"D","place":"饭店","action":"交谈","health":75,"mood":-6},{"name":"E","place":"广场","action":"暂无记录","health":64,"mood":-37},{"name":"F","place":"广场","action":"暂无记录","health":69,"mood":-35}]},{"frame":5025,"minute":990,"day":104,"people":[{"name":"A","place":"公园","action":"暂无记录","health":68,"mood":-8},{"name":"B","place":"饭店","action":"交谈","health":71,"mood":-7},{"name":"C","place":"饭店","action":"交谈","health":78,"mood":-5},{"name":"D","place":"饭店","action":"交谈","health":73,"mood":-6},{"name":"E","place":"广场","action":"暂无记录","health":62,"mood":-37},{"name":"F","place":"广场","action":"暂无记录","health":67,"mood":-36}]},{"frame":5026,"minute":1020,"day":104,"people":[{"name":"A","place":"公园","action":"前往饭店","health":66,"mood":-20},{"name":"B","place":"饭店","action":"前往散步","health":70,"mood":-7},{"name":"C","place":"饭店","action":"交谈","health":76,"mood":-6},{"name":"D","place":"饭店","action":"前往散步","health":72,"mood":-7},{"name":"E","place":"广场","action":"暂无记录","health":60,"mood":-38},{"name":"F","place":"广场","action":"暂无记录","health":65,"mood":-36}]},{"frame":5027,"minute":1050,"day":104,"people":[{"name":"A","place":"公司","action":"前往饭店","health":63,"mood":-32},{"name":"B","place":"公司","action":"前往散步","health":68,"mood":-8},{"name":"C","place":"饭店","action":"前往散步","health":75,"mood":-18},{"name":"D","place":"公司","action":"前往散步","health":70,"mood":-7},{"name":"E","place":"广场","action":"回家用餐","health":58,"mood":-38},{"name":"F","place":"广场","action":"暂无记录","health":63,"mood":-37}]},{"frame":5028,"minute":1080,"day":104,"people":[{"name":"A","place":"饭店","action":"用餐","health":61,"mood":-20},{"name":"B","place":"公园","action":"前往饭店","health":66,"mood":-20},{"name":"C","place":"公司","action":"前往散步","health":73,"mood":-30},{"name":"D","place":"公园","action":"前往饭店","health":69,"mood":-19},{"name":"E","place":"住家","action":"在家用餐","health":55,"mood":-26},{"name":"F","place":"广场","action":"暂无记录","health":60,"mood":-38}]},{"frame":5029,"minute":1110,"day":104,"people":[{"name":"A","place":"饭店","action":"前往散步","health":59,"mood":-32},{"name":"B","place":"公司","action":"前往饭店","health":63,"mood":-32},{"name":"C","place":"公园","action":"散步","health":70,"mood":-18},{"name":"D","place":"公司","action":"前往饭店","health":66,"mood":-31},{"name":"E","place":"住家","action":"暂无记录","health":54,"mood":-33},{"name":"F","place":"广场","action":"暂无记录","health":58,"mood":-38}]},{"frame":5030,"minute":1140,"day":104,"people":[{"name":"A","place":"公司","action":"前往散步","health":56,"mood":-33},{"name":"B","place":"饭店","action":"用餐","health":61,"mood":-20},{"name":"C","place":"公园","action":"前往饭店","health":68,"mood":-30},{"name":"D","place":"饭店","action":"用餐","health":64,"mood":-19},{"name":"E","place":"住家","action":"暂无记录","health":52,"mood":-34},{"name":"F","place":"广场","action":"暂无记录","health":56,"mood":-39}]},{"frame":5031,"minute":1170,"day":104,"people":[{"name":"A","place":"公园","action":"回家休息","health":54,"mood":-33},{"name":"B","place":"饭店","action":"交谈","health":59,"mood":-10},{"name":"C","place":"公司","action":"前往饭店","health":66,"mood":-36},{"name":"D","place":"饭店","action":"交谈","health":63,"mood":-9},{"name":"E","place":"住家","action":"入睡","health":50,"mood":0},{"name":"F","place":"广场","action":"暂无记录","health":54,"mood":-39}]},{"frame":5032,"minute":1200,"day":104,"people":[{"name":"A","place":"公司","action":"回家休息","health":51,"mood":-34},{"name":"B","place":"饭店","action":"交谈","health":57,"mood":-22},{"name":"C","place":"饭店","action":"用餐","health":64,"mood":-24},{"name":"D","place":"饭店","action":"交谈","health":61,"mood":-21},{"name":"E","place":"住家","action":"睡眠中","health":55,"mood":0},{"name":"F","place":"广场","action":"暂无记录","health":51,"mood":-40}]},{"frame":5033,"minute":1230,"day":104,"people":[{"name":"A","place":"饭店","action":"回家休息","health":49,"mood":-34},{"name":"B","place":"饭店","action":"交谈","health":55,"mood":-33},{"name":"C","place":"饭店","action":"交谈","health":62,"mood":-12},{"name":"D","place":"饭店","action":"交谈","health":59,"mood":-32},{"name":"E","place":"住家","action":"睡眠中","health":60,"mood":0},{"name":"F","place":"广场","action":"暂无记录","health":49,"mood":-52}]},{"frame":5034,"minute":1260,"day":104,"people":[{"name":"A","place":"广场","action":"回家休息","health":46,"mood":-35},{"name":"B","place":"饭店","action":"回家休息","health":53,"mood":-33},{"name":"C","place":"饭店","action":"交谈","health":61,"mood":-9},{"name":"D","place":"饭店","action":"回家休息","health":57,"mood":-32},{"name":"E","place":"住家","action":"睡眠中","health":65,"mood":0},{"name":"F","place":"广场","action":"暂无记录","health":46,"mood":-63}]},{"frame":5035,"minute":1290,"day":104,"people":[{"name":"A","place":"住家","action":"入睡","health":44,"mood":0},{"name":"B","place":"广场","action":"回家休息","health":51,"mood":-34},{"name":"C","place":"饭店","action":"前往交谈","health":59,"mood":-10},{"name":"D","place":"广场","action":"回家休息","health":55,"mood":-33},{"name":"E","place":"住家","action":"睡眠中","health":70,"mood":0},{"name":"F","place":"广场","action":"回家用餐","health":43,"mood":-64}]},{"frame":5036,"minute":1320,"day":104,"people":[{"name":"A","place":"住家","action":"睡眠中","health":49,"mood":0},{"name":"B","place":"住家","action":"入睡","health":48,"mood":0},{"name":"C","place":"广场","action":"暂无记录","health":57,"mood":-22},{"name":"D","place":"住家","action":"入睡","health":53,"mood":0},{"name":"E","place":"住家","action":"睡眠中","health":75,"mood":0},{"name":"F","place":"住家","action":"在家用餐","health":39,"mood":-52}]},{"frame":5037,"minute":1350,"day":104,"people":[{"name":"A","place":"住家","action":"睡眠中","health":54,"mood":0},{"name":"B","place":"住家","action":"睡眠中","health":53,"mood":0},{"name":"C","place":"广场","action":"暂无记录","health":55,"mood":-33},{"name":"D","place":"住家","action":"睡眠中","health":58,"mood":0},{"name":"E","place":"住家","action":"睡眠中","health":80,"mood":0},{"name":"F","place":"住家","action":"入睡","health":37,"mood":0}]},{"frame":5038,"minute":1380,"day":104,"people":[{"name":"A","place":"住家","action":"睡眠中","health":59,"mood":0},{"name":"B","place":"住家","action":"睡眠中","health":58,"mood":0},{"name":"C","place":"广场","action":"回家休息","health":52,"mood":-45},{"name":"D","place":"住家","action":"睡眠中","health":63,"mood":0},{"name":"E","place":"住家","action":"睡眠中","health":85,"mood":0},{"name":"F","place":"住家","action":"睡眠中","health":42,"mood":0}]},{"frame":5039,"minute":1410,"day":104,"people":[{"name":"A","place":"住家","action":"睡眠中","health":64,"mood":0},{"name":"B","place":"住家","action":"睡眠中","health":63,"mood":0},{"name":"C","place":"住家","action":"入睡","health":49,"mood":0},{"name":"D","place":"住家","action":"睡眠中","health":68,"mood":0},{"name":"E","place":"住家","action":"睡眠中","health":90,"mood":0},{"name":"F","place":"住家","action":"睡眠中","health":47,"mood":0}]},{"frame":5040,"minute":0,"day":105,"people":[{"name":"A","place":"住家","action":"睡眠中","health":69,"mood":0},{"name":"B","place":"住家","action":"睡眠中","health":68,"mood":0},{"name":"C","place":"住家","action":"睡眠中","health":54,"mood":0},{"name":"D","place":"住家","action":"睡眠中","health":73,"mood":0},{"name":"E","place":"住家","action":"睡眠中","health":95,"mood":0},{"name":"F","place":"住家","action":"睡眠中","health":52,"mood":0}]},{"frame":5041,"minute":30,"day":105,"people":[{"name":"A","place":"住家","action":"睡眠中","health":74,"mood":0},{"name":"B","place":"住家","action":"睡眠中","health":73,"mood":0},{"name":"C","place":"住家","action":"睡眠中","health":59,"mood":0},{"name":"D","place":"住家","action":"睡眠中","health":78,"mood":0},{"name":"E","place":"住家","action":"睡眠中","health":100,"mood":0},{"name":"F","place":"住家","action":"睡眠中","health":57,"mood":0}]},{"frame":5042,"minute":60,"day":105,"people":[{"name":"A","place":"住家","action":"睡眠中","health":79,"mood":0},{"name":"B","place":"住家","action":"睡眠中","health":78,"mood":0},{"name":"C","place":"住家","action":"睡眠中","health":64,"mood":0},{"name":"D","place":"住家","action":"睡眠中","health":83,"mood":0},{"name":"E","place":"住家","action":"睡眠中","health":100,"mood":0},{"name":"F","place":"住家","action":"睡眠中","health":62,"mood":0}]},{"frame":5043,"minute":90,"day":105,"people":[{"name":"A","place":"住家","action":"睡眠中","health":84,"mood":0},{"name":"B","place":"住家","action":"睡眠中","health":83,"mood":0},{"name":"C","place":"住家","action":"睡眠中","health":69,"mood":0},{"name":"D","place":"住家","action":"睡眠中","health":88,"mood":0},{"name":"E","place":"住家","action":"睡眠中","health":100,"mood":0},{"name":"F","place":"住家","action":"睡眠中","health":67,"mood":0}]},{"frame":5044,"minute":120,"day":105,"people":[{"name":"A","place":"住家","action":"睡眠中","health":89,"mood":0},{"name":"B","place":"住家","action":"睡眠中","health":88,"mood":0},{"name":"C","place":"住家","action":"睡眠中","health":74,"mood":0},{"name":"D","place":"住家","action":"睡眠中","health":93,"mood":0},{"name":"E","place":"住家","action":"睡眠中","health":100,"mood":0},{"name":"F","place":"住家","action":"睡眠中","health":72,"mood":0}]},{"frame":5045,"minute":150,"day":105,"people":[{"name":"A","place":"住家","action":"睡眠中","health":94,"mood":0},{"name":"B","place":"住家","action":"睡眠中","health":93,"mood":0},{"name":"C","place":"住家","action":"睡眠中","health":79,"mood":0},{"name":"D","place":"住家","action":"睡眠中","health":98,"mood":0},{"name":"E","place":"住家","action":"睡眠中","health":100,"mood":0},{"name":"F","place":"住家","action":"睡眠中","health":77,"mood":0}]},{"frame":5046,"minute":180,"day":105,"people":[{"name":"A","place":"住家","action":"睡眠中","health":99,"mood":0},{"name":"B","place":"住家","action":"睡眠中","health":98,"mood":0},{"name":"C","place":"住家","action":"睡眠中","health":84,"mood":0},{"name":"D","place":"住家","action":"睡眠中","health":100,"mood":0},{"name":"E","place":"住家","action":"睡眠中","health":100,"mood":0},{"name":"F","place":"住家","action":"睡眠中","health":82,"mood":0}]},{"frame":5047,"minute":210,"day":105,"people":[{"name":"A","place":"住家","action":"睡眠中","health":100,"mood":0},{"name":"B","place":"住家","action":"睡眠中","health":100,"mood":0},{"name":"C","place":"住家","action":"睡眠中","health":89,"mood":0},{"name":"D","place":"住家","action":"睡眠中","health":100,"mood":0},{"name":"E","place":"住家","action":"睡眠中","health":100,"mood":0},{"name":"F","place":"住家","action":"睡眠中","health":87,"mood":0}]},{"frame":5048,"minute":240,"day":105,"people":[{"name":"A","place":"住家","action":"睡眠中","health":100,"mood":0},{"name":"B","place":"住家","action":"睡眠中","health":100,"mood":0},{"name":"C","place":"住家","action":"睡眠中","health":94,"mood":0},{"name":"D","place":"住家","action":"睡眠中","health":100,"mood":0},{"name":"E","place":"住家","action":"睡眠中","health":100,"mood":0},{"name":"F","place":"住家","action":"睡眠中","health":92,"mood":0}]},{"frame":5049,"minute":270,"day":105,"people":[{"name":"A","place":"住家","action":"睡眠中","health":100,"mood":0},{"name":"B","place":"住家","action":"睡眠中","health":100,"mood":0},{"name":"C","place":"住家","action":"睡眠中","health":99,"mood":0},{"name":"D","place":"住家","action":"睡眠中","health":100,"mood":0},{"name":"E","place":"住家","action":"睡眠中","health":100,"mood":0},{"name":"F","place":"住家","action":"睡眠中","health":97,"mood":0}]},{"frame":5050,"minute":300,"day":105,"people":[{"name":"A","place":"住家","action":"睡眠中","health":100,"mood":0},{"name":"B","place":"住家","action":"睡眠中","health":100,"mood":0},{"name":"C","place":"住家","action":"睡眠中","health":100,"mood":0},{"name":"D","place":"住家","action":"睡眠中","health":100,"mood":0},{"name":"E","place":"住家","action":"睡眠中","health":100,"mood":0},{"name":"F","place":"住家","action":"睡眠中","health":100,"mood":0}]},{"frame":5051,"minute":330,"day":105,"people":[{"name":"A","place":"住家","action":"睡眠中","health":100,"mood":0},{"name":"B","place":"住家","action":"睡眠中","health":100,"mood":0},{"name":"C","place":"住家","action":"睡眠中","health":100,"mood":0},{"name":"D","place":"住家","action":"睡眠中","health":100,"mood":0},{"name":"E","place":"住家","action":"睡眠中","health":100,"mood":0},{"name":"F","place":"住家","action":"睡眠中","health":100,"mood":0}]},{"frame":5052,"minute":360,"day":105,"people":[{"name":"A","place":"住家","action":"醒来","health":100,"mood":-8},{"name":"B","place":"住家","action":"睡眠中","health":100,"mood":0},{"name":"C","place":"住家","action":"睡眠中","health":100,"mood":0},{"name":"D","place":"住家","action":"睡眠中","health":100,"mood":0},{"name":"E","place":"住家","action":"睡眠中","health":100,"mood":0},{"name":"F","place":"住家","action":"睡眠中","health":100,"mood":0}]},{"frame":5053,"minute":390,"day":105,"people":[{"name":"A","place":"住家","action":"在家用餐","health":98,"mood":4},{"name":"B","place":"住家","action":"睡眠中","health":100,"mood":0},{"name":"C","place":"住家","action":"睡眠中","health":100,"mood":0},{"name":"D","place":"住家","action":"睡眠中","health":100,"mood":0},{"name":"E","place":"住家","action":"醒来","health":100,"mood":0},{"name":"F","place":"住家","action":"睡眠中","health":100,"mood":0}]},{"frame":5054,"minute":420,"day":105,"people":[{"name":"A","place":"住家","action":"前往散步","health":97,"mood":0},{"name":"B","place":"住家","action":"睡眠中","health":100,"mood":0},{"name":"C","place":"住家","action":"睡眠中","health":100,"mood":0},{"name":"D","place":"住家","action":"睡眠中","health":100,"mood":0},{"name":"E","place":"住家","action":"在家用餐","health":98,"mood":12},{"name":"F","place":"住家","action":"睡眠中","health":100,"mood":0}]},{"frame":5055,"minute":450,"day":105,"people":[{"name":"A","place":"广场","action":"前往散步","health":95,"mood":-1},{"name":"B","place":"住家","action":"睡眠中","health":100,"mood":0},{"name":"C","place":"住家","action":"睡眠中","health":100,"mood":0},{"name":"D","place":"住家","action":"睡眠中","health":100,"mood":0},{"name":"E","place":"住家","action":"前往散步","health":97,"mood":0},{"name":"F","place":"住家","action":"睡眠中","health":100,"mood":0}]},{"frame":5056,"minute":480,"day":105,"people":[{"name":"A","place":"饭店","action":"前往散步","health":93,"mood":-1},{"name":"B","place":"住家","action":"醒来","health":100,"mood":0},{"name":"C","place":"住家","action":"睡眠中","health":100,"mood":0},{"name":"D","place":"住家","action":"醒来","health":100,"mood":0},{"name":"E","place":"广场","action":"前往散步","health":95,"mood":-1},{"name":"F","place":"住家","action":"睡眠中","health":100,"mood":0}]},{"frame":5057,"minute":510,"day":105,"people":[{"name":"A","place":"公司","action":"前往散步","health":91,"mood":-2},{"name":"B","place":"住家","action":"在家用餐","health":98,"mood":12},{"name":"C","place":"住家","action":"睡眠中","health":100,"mood":0},{"name":"D","place":"住家","action":"在家用餐","health":98,"mood":12},{"name":"E","place":"饭店","action":"前往散步","health":93,"mood":-1},{"name":"F","place":"住家","action":"醒来","health":100,"mood":0}]},{"frame":5058,"minute":540,"day":105,"people":[{"name":"A","place":"公园","action":"前往公司","health":90,"mood":-2},{"name":"B","place":"住家","action":"前往公司","health":97,"mood":0},{"name":"C","place":"住家","action":"睡眠中","health":100,"mood":0},{"name":"D","place":"住家","action":"前往公司","health":97,"mood":0},{"name":"E","place":"公司","action":"前往散步","health":92,"mood":-2},{"name":"F","place":"住家","action":"在家用餐","health":98,"mood":12}]},{"frame":5059,"minute":570,"day":105,"people":[{"name":"A","place":"公司","action":"工作","health":88,"mood":5},{"name":"B","place":"广场","action":"前往公司","health":95,"mood":-1},{"name":"C","place":"住家","action":"睡眠中","health":100,"mood":0},{"name":"D","place":"广场","action":"前往公司","health":95,"mood":-1},{"name":"E","place":"公园","action":"散步","health":90,"mood":10},{"name":"F","place":"住家","action":"前往公司","health":97,"mood":0}]},{"frame":5060,"minute":600,"day":105,"people":[{"name":"A","place":"公司","action":"工作","health":86,"mood":-7},{"name":"B","place":"饭店","action":"前往公司","health":93,"mood":-1},{"name":"C","place":"住家","action":"醒来","health":100,"mood":0},{"name":"D","place":"饭店","action":"前往公司","health":93,"mood":-1},{"name":"E","place":"公园","action":"散步","health":88,"mood":22},{"name":"F","place":"广场","action":"前往公司","health":95,"mood":-1}]},{"frame":5061,"minute":630,"day":105,"people":[{"name":"A","place":"公司","action":"工作","health":83,"mood":-12},{"name":"B","place":"公司","action":"工作","health":91,"mood":-6},{"name":"C","place":"住家","action":"在家用餐","health":99,"mood":12},{"name":"D","place":"公司","action":"工作","health":92,"mood":6},{"name":"E","place":"公园","action":"前往交谈","health":87,"mood":10},{"name":"F","place":"饭店","action":"前往公司","health":93,"mood":-1}]},{"frame":5062,"minute":660,"day":105,"people":[{"name":"A","place":"公司","action":"前往饭店","health":81,"mood":-24},{"name":"B","place":"公司","action":"工作","health":89,"mood":-6},{"name":"C","place":"住家","action":"前往公司","health":97,"mood":0},{"name":"D","place":"公司","action":"工作","health":90,"mood":-6},{"name":"E","place":"公司","action":"前往饭店","health":85,"mood":-2},{"name":"F","place":"公司","action":"工作","health":91,"mood":-6}]},{"frame":5063,"minute":690,"day":105,"people":[{"name":"A","place":"饭店","action":"用餐","health":78,"mood":-12},{"name":"B","place":"公司","action":"工作","health":87,"mood":5},{"name":"C","place":"广场","action":"前往公司","health":95,"mood":-1},{"name":"D","place":"公司","action":"工作","health":88,"mood":-11},{"name":"E","place":"饭店","action":"用餐","health":83,"mood":10},{"name":"F","place":"公司","action":"工作","health":89,"mood":-6}]},{"frame":5064,"minute":720,"day":105,"people":[{"name":"A","place":"饭店","action":"前往公司","health":77,"mood":-8},{"name":"B","place":"公司","action":"工作","health":84,"mood":-7},{"name":"C","place":"饭店","action":"前往公司","health":93,"mood":-1},{"name":"D","place":"公司","action":"工作","health":85,"mood":0},{"name":"E","place":"饭店","action":"交谈","health":82,"mood":-2},{"name":"F","place":"公司","action":"工作","health":86,"mood":5}]},{"frame":5065,"minute":750,"day":105,"people":[{"name":"A","place":"公司","action":"工作","health":75,"mood":-3},{"name":"B","place":"公司","action":"前往饭店","health":82,"mood":-19},{"name":"C","place":"公司","action":"工作","health":91,"mood":-6},{"name":"D","place":"公司","action":"前往饭店","health":83,"mood":-12},{"name":"E","place":"饭店","action":"前往散步","health":80,"mood":-5},{"name":"F","place":"公司","action":"工作","health":84,"mood":-7}]},{"frame":5066,"minute":780,"day":105,"people":[{"name":"A","place":"公司","action":"工作","health":73,"mood":-15},{"name":"B","place":"饭店","action":"用餐","health":80,"mood":-7},{"name":"C","place":"公司","action":"工作","health":89,"mood":-6},{"name":"D","place":"饭店","action":"用餐","health":81,"mood":0},{"name":"E","place":"公司","action":"交谈","health":79,"mood":-5},{"name":"F","place":"公司","action":"前往饭店","health":81,"mood":-19}]},{"frame":5067,"minute":810,"day":105,"people":[{"name":"A","place":"公司","action":"工作","health":71,"mood":-20},{"name":"B","place":"饭店","action":"前往公司","health":78,"mood":-8},{"name":"C","place":"公司","action":"工作","health":87,"mood":-18},{"name":"D","place":"饭店","action":"前往公司","health":80,"mood":-11},{"name":"E","place":"公司","action":"交谈","health":78,"mood":-5},{"name":"F","place":"饭店","action":"用餐","health":79,"mood":-7}]}]</script>
-<script>
-"use strict";
+<script>"use strict";
 const get = id => document.getElementById(id);
-const make = (tag, text, className) => {
-  const node = document.createElement(tag);
-  if (text !== undefined) node.textContent = text;
-  if (className) node.className = className;
-  return node;
+const frames = JSON.parse(get("replay-data").textContent);
+const canvas = get("scene");
+const ctx = canvas.getContext("2d");
+const places = {
+  "住家": {x:23,y:29}, "公司": {x:48,y:22}, "饭店": {x:70,y:36},
+  "公园": {x:74,y:65}, "广场": {x:43,y:53}
 };
-const places = ["住家", "公司", "饭店", "公园", "广场"];
-const views = ["全镇", ..."ABCDEF"];
-const tokens = new Map();
-const viewButtons = new Map();
-let replay = [];
-let current = 0;
-let selected = "全镇";
-let interval = null;
+const colors = ["#e87f63","#6bb3dc","#e0b157","#b88fd6","#80bc92","#d995ad"];
+const buildings = [
+  {x:16,y:23,w:12,d:10,h:45,roof:"#ba664c",wall:"#edd7a4"},
+  {x:28,y:23,w:9,d:8,h:40,roof:"#a95546",wall:"#e3bb85"},
+  {x:47,y:14,w:19,d:14,h:88,roof:"#465e68",wall:"#acc7cb"},
+  {x:71,y:29,w:17,d:10,h:52,roof:"#ba7853",wall:"#f0d09a"}
+];
+const trees = [[9,18,1.2],[19,14,1.1],[34,13,.85],[58,15,1.2],[81,19,1],[87,28,1.1],
+  [10,47,1.15],[16,57,.9],[28,65,1],[61,60,.9],[69,72,1.15],[82,59,1.2],[87,70,1],
+  [75,77,.9],[56,71,.9],[37,76,1.1],[94,57,.95],[12,70,1.15],[28,17,.8],[58,33,.8]];
+let index = 0, selected = "", camera = "wide", playing = false, start = 0;
+let fraction = 0, request = 0;
+let zoom = 1, targetX = 50, targetY = 46;
 
-for (const place of places) {
-  const tile = make("div", undefined, "place");
-  tile.dataset.place = place;
-  const group = make("div", undefined, "tokens");
-  tile.append(make("strong", place), group);
-  get("map").append(tile);
-  tokens.set(place, group);
+function point(x,y,z=0) {
+  const sx = (x-targetX)*9.2 - (y-targetY)*3.95;
+  const sy = (x-targetX)*2.18 + (y-targetY)*4.37;
+  return [600+sx*zoom,355+(sy-z)*zoom];
 }
-for (const view of views) {
-  const button = make("button", view);
-  button.disabled = true;
-  button.addEventListener("click", () => {
-    selected = view;
-    render();
+function poly(points, fill, stroke) {
+  ctx.beginPath();
+  points.forEach(([x,y],i) => i ? ctx.lineTo(x,y) : ctx.moveTo(x,y));
+  ctx.closePath(); ctx.fillStyle=fill; ctx.fill();
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1.4;ctx.stroke();}
+}
+function flat(points, fill, stroke) {
+  poly(points.map(([x,y])=>point(x,y)),fill,stroke);
+}
+function ellipse(x,y,rx,ry,fill) {
+  ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();
+}
+function line(a,b,color,width) {
+  ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.strokeStyle=color;
+  ctx.lineWidth=width;ctx.lineCap="round";ctx.stroke();
+}
+function box(x,y,w,h,r,fill) {
+  ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();
+}
+function townBlock(b) {
+  const {x,y,w,d,h,roof,wall}=b, x1=x-w/2,x2=x+w/2,y1=y-d/2,y2=y+d/2;
+  const [A,B,C,D]=[[x1,y1],[x2,y1],[x2,y2],[x1,y2]];
+  const at=(p,z)=>point(...p,z);
+  flat([[x1+1,y1+2],[x2+4,y1+2],[x2+4,y2+4],[x1+1,y2+4]],"#25463255");
+  poly([at(D,0),at(C,0),at(C,h),at(D,h)],wall);
+  poly([at(B,0),at(C,0),at(C,h),at(B,h)],"#526b62");
+  poly([at(A,h),at(B,h),at(C,h),at(D,h)],roof);
+  poly([at(A,h),at(B,h),point(x2,(y1+y2)/2,h+18),point(x1,(y1+y2)/2,h+18)],roof);
+  poly([at(D,h),at(C,h),point(x2,(y1+y2)/2,h+18),point(x1,(y1+y2)/2,h+18)],"#ffffff28");
+  line(point(x1,(y1+y2)/2,h+18),point(x2,(y1+y2)/2,h+18),"#f9e3b170",2*zoom);
+  for(const dx of [-.23,.23]){
+    const column=x+w*dx;
+    for(const dz of (h>60?[22,45,68]:[25])){
+      poly([point(column-1,y2,dz),point(column+1.15,y2,dz),point(column+1.15,y2,dz+12),point(column-1,y2,dz+12)],"#3b656a");
+      line(point(column,y2,dz),point(column,y2,dz+12),"#e9e7c6",.9*zoom);
+    }
+  }
+  poly([point(x-1.45,y2),point(x+1.45,y2),point(x+1.45,y2,18),point(x-1.45,y2,18)],"#5a4639");
+}
+function tree([x,y,s]) {
+  const [px,py]=point(x,y), u=s*zoom;
+  ellipse(px+8*u,py+2*u,18*u,7*u,"#142d263c");
+  line([px,py],[px,py-28*u],"#694b34",5*u);
+  ellipse(px+3*u,py-29*u,16*u,18*u,"#315d45");
+  ellipse(px-5*u,py-39*u,14*u,15*u,"#5c8a55");
+  ellipse(px-9*u,py-43*u,7*u,6*u,"#82a667");
+}
+function label(txt,x,y) {
+  const [px,py]=point(x,y);
+  ctx.font="700 17px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";
+  const w=ctx.measureText(txt).width+18;
+  box(px-w/2,py-13,w,26,7,"#172a23dd");
+  ctx.fillStyle="#f1e9c8";ctx.fillText(txt,px,py);
+}
+function avatar(person,i,x,y,t) {
+  const [px,py]=point(x,y), s=Math.min(1.68,zoom);
+  const bob=playing ? Math.sin(t*.010+i)*1.1*s : 0;
+  const foot=py+bob;
+  ellipse(px+4*s,py+2*s,15*s,6*s,"#17322c65");
+  if(selected===person.name){
+    ctx.beginPath();ctx.ellipse(px,py+2*s,16*s,7*s,0,0,Math.PI*2);
+    ctx.strokeStyle="#fff1ae";ctx.lineWidth=2*s;ctx.stroke();
+  }
+  line([px-4*s,foot-12*s],[px-6*s,foot],"#283946",4.5*s);
+  line([px+4*s,foot-12*s],[px+6*s,foot],"#283946",4.5*s);
+  line([px-8*s,foot-20*s],[px-12*s,foot-12*s],colors[i],4.3*s);
+  line([px+8*s,foot-20*s],[px+12*s,foot-12*s],colors[i],4.3*s);
+  box(px-8*s,foot-25*s,16*s,16*s,5*s,colors[i]);
+  ellipse(px,foot-33*s,7.7*s,8.4*s,"#edbf97");
+  ellipse(px-1*s,foot-38*s,7.5*s,4.1*s,["#543d33","#423f39","#8b513d"][i%3]);
+  ellipse(px+3*s,foot-32*s,1*s,1.2*s,"#2d3332");
+  const w=33*s, left=px-w/2;
+  box(left-2*s,foot-64*s,w+4*s,25*s,5*s,"#182a24e9");
+  box(left,foot-51*s,w,3*s,1.5*s,"#40534a");
+  box(left,foot-51*s,w*person.health/100,3*s,1.5*s,"#a0e6a3");
+  box(left,foot-46*s,w,3*s,1.5*s,"#40534a");
+  const moodWidth=w*Math.abs(person.mood)/200;
+  if(moodWidth>0)box(left+w/2-(person.mood<0?moodWidth:0),foot-46*s,moodWidth,3*s,1.5*s,"#f6a880");
+  line([px,foot-46*s],[px,foot-43*s],"#f1d9b7",.75*s);
+  ctx.font="750 "+Math.round(11*s)+"px system-ui";ctx.fillStyle="#fff2cd";
+  ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(person.name,px,foot-57*s);
+}
+function positions() {
+  const here=frames[index], next=frames[Math.min(index+1,frames.length-1)];
+  const smooth=fraction*fraction*(3-2*fraction);
+  return here.people.map((person,i)=>{
+    const from=places[person.place], to=places[next.people[i].place];
+    const dx=((i%3)-1)*3.25, dy=Math.floor(i/3)*3.5;
+    return {person,i,x:from.x+(to.x-from.x)*smooth+dx,y:from.y+(to.y-from.y)*smooth+dy};
   });
-  viewButtons.set(view, button);
-  get("views").append(button);
 }
-
-function metric(label, value, isMood) {
-  const item = make("div", undefined, "metric");
-  const display = isMood && value > 0 ? "+" + value : String(value);
-  const track = make("span", undefined, isMood ? "track mood" : "track");
-  const fill = make("i");
-  fill.style.width = (isMood ? (value + 100) / 2 : value) + "%";
-  track.setAttribute("aria-hidden", "true");
-  track.append(fill);
-  item.append(make("span", label + " " + display), track);
-  return item;
-}
-
-function render() {
-  const frame = replay[current];
-  for (const [view, button] of viewButtons) button.setAttribute("aria-pressed", view === selected);
-  for (const group of tokens.values()) group.replaceChildren();
-  for (const person of frame.people) {
-    const button = make("button", person.name, selected === person.name ? "chosen" : "");
-    button.setAttribute("aria-label", "查看居民 " + person.name);
-    button.onclick = () => {
-      selected = person.name;
-      render();
-      viewButtons.get(person.name).focus();
-    };
-    tokens.get(person.place).append(button);
+function draw(t=0) {
+  const residents=positions(), follow=residents.find(r=>r.person.name===selected);
+  if(camera==="street"){
+    zoom=1.87;targetX=follow?.x??49;targetY=(follow?.y??51)-5;
+  } else {zoom=1.04;targetX=49;targetY=46;}
+  const hours=frames[index].minute/60;
+  const dark=hours<6 || hours>=20;
+  const sky=ctx.createLinearGradient(0,0,0,700);
+  sky.addColorStop(0,dark?"#243f48":"#8da58e");
+  sky.addColorStop(1,dark?"#1d4146":"#456a57");
+  ctx.fillStyle=sky;ctx.fillRect(0,0,1200,700);
+  flat([[-100,79],[5,79],[29,85],[53,82],[72,87],[106,85],[160,86],[160,160],[-100,160]],dark?"#244650":"#407b83");
+  flat([[-100,-60],[160,-60],[160,86],[106,85],[72,87],[53,82],[29,85],[5,79],[-100,79]],dark?"#3a5544":"#739369");
+  flat([[-95,74],[5,74],[29,80],[53,77],[72,82],[106,80],[154,81],[156,85],[106,85],[72,87],[53,82],[29,85],[5,79],[-95,79]],dark?"#636951":"#c4bb85");
+  for(let i=0;i<90;i++){
+    const x=((i*43)%160)-25, y=((i*29)%75)+1;
+    const [px,py]=point(x,y);
+    ellipse(px,py,1.8*zoom,.8*zoom,dark?"#9cb17745":"#d5dba478");
   }
-  const panel = get("people");
-  panel.replaceChildren();
-  for (const person of frame.people) {
-    if (selected !== "全镇" && selected !== person.name) continue;
-    const card = make("article", undefined, "person");
-    const meters = make("div", undefined, "meters");
-    meters.append(metric("健康", person.health, false), metric("情绪", person.mood, true));
-    card.append(make("b", "居民 " + person.name), make("p", person.place + " · " + person.action), meters);
-    panel.append(card);
+  for(let i=0;i<19;i++){
+    const x=i*9-22,y=88+(i*7)%16;
+    line(point(x,y),point(x+4,y),"#afdde34b",1.7*zoom);
   }
-  const time = [Math.floor(frame.minute / 60), frame.minute % 60].map(n => String(n).padStart(2, "0")).join(":");
-  get("time").textContent = (frame.day === replay[0].day ? "" : "次日 ") + time;
-  get("status").textContent = "第 " + (current + 1) + " / " + replay.length + " 帧 · 档案帧号 " + frame.frame;
-  get("seek").value = current;
-  get("back").disabled = current === 0;
-  get("next").disabled = current === replay.length - 1;
+  flat([[8,38],[30,34],[48,37],[70,44],[89,42],[89,48],[70,51],[48,44],[30,41],[8,45]],"#c9b68d");
+  flat([[40,20],[47,19],[48,70],[41,72]],"#c9b68d");
+  flat([[55,51],[61,49],[79,68],[75,73]],"#bcab83");
+  flat([[31,47],[54,45],[57,61],[36,64]],dark?"#85846a":"#d6c89e","#9e9d78");
+  flat([[62,57],[78,54],[86,67],[73,76],[62,68]],"#88a16b","#a3ac7d");
+  const [fx,fy]=point(47,57);
+  ellipse(fx,fy,21*zoom,10*zoom,"#8d9c88");
+  ellipse(fx,fy-2*zoom,17*zoom,7*zoom,"#6aa7ae");
+  line([fx,fy],[fx,fy-14*zoom],"#bde1d4",2*zoom);
+  const layers=[
+    ...buildings.map(b=>({z:b.x*2.18+(b.y+b.d/2)*4.37,draw:()=>townBlock(b)})),
+    ...trees.map(a=>({z:a[0]*2.18+a[1]*4.37,draw:()=>tree(a)})),
+    ...residents.map(r=>({z:r.x*2.18+r.y*4.37,draw:()=>avatar(r.person,r.i,r.x,r.y,t)}))
+  ];
+  layers.sort((a,b)=>a.z-b.z).forEach(layer=>layer.draw());
+  if(dark){ctx.fillStyle="#172c5822";ctx.fillRect(0,0,1200,700);}
+  for(const [place,p] of Object.entries(places))label(place,p.x,p.y+10);
 }
-function pause() {
-  clearInterval(interval);
-  interval = null;
-  get("play").textContent = "播放";
+function refresh() {
+  const frame=frames[index], p=frame.people.find(row=>row.name===selected);
+  const clock=[Math.floor(frame.minute/60),frame.minute%60].map(v=>String(v).padStart(2,"0")).join(":");
+  get("time").textContent=(frame.day===frames[0].day?"":"次日 ")+clock;
+  get("status").textContent="第 "+(index+1)+" / "+frames.length+" 帧 · 档案 "+frame.frame;
+  get("person-caption").textContent=p?"居民 "+p.name+" · "+p.place+" · "+p.action+" · 健康 "+p.health+" · 情绪 "+p.mood:"";
+  get("seek").value=index;
+  get("back").disabled=index===0;
+  get("next").disabled=index===frames.length-1;
 }
-function play() {
-  pause();
-  get("play").textContent = "暂停";
-  interval = setInterval(() => {
-    if (current === replay.length - 1) return pause();
-    current += 1;
-    render();
-    if (current === replay.length - 1) pause();
-  }, Number(get("speed").value));
+function pause(){
+  playing=false;cancelAnimationFrame(request);fraction=0;
+  get("play").textContent="播放";draw();
 }
-get("play").onclick = () => {
-  if (interval !== null) return pause();
-  if (current === replay.length - 1) {
-    current = 0;
-    render();
-  }
-  play();
+function seek(i) {
+  index=Math.max(0,Math.min(frames.length-1,i));fraction=0;
+  refresh();draw();
+}
+function tick(now){
+  if(!playing)return;
+  if(!start)start=now;
+  const length=1150/Number(get("speed").value);
+  const steps=Math.floor((now-start)/length);
+  if(steps){index=Math.min(index+steps,frames.length-1);start+=steps*length;refresh();}
+  if(index===frames.length-1){pause();return;}
+  fraction=Math.min(1,(now-start)/length)*.78;
+  draw(now);request=requestAnimationFrame(tick);
+}
+function setCamera(value){
+  camera=value;
+  get("wide").setAttribute("aria-pressed",String(value==="wide"));
+  get("street").setAttribute("aria-pressed",String(value==="street"));draw();
+}
+get("wide").onclick=()=>setCamera("wide");
+get("street").onclick=()=>setCamera("street");
+get("resident").onchange=event=>{selected=event.target.value;refresh();draw();};
+get("back").onclick=()=>{pause();seek(index-1);};
+get("next").onclick=()=>{pause();seek(index+1);};
+get("seek").oninput=event=>{pause();seek(Number(event.target.value));};
+get("speed").onchange=()=>{start=0;fraction=0;};
+get("play").onclick=()=>{
+  if(playing){pause();return;}
+  if(index===frames.length-1)seek(0);
+  playing=true;start=0;get("play").textContent="暂停";
+  request=requestAnimationFrame(tick);
 };
-get("back").onclick = () => { pause(); current -= 1; render(); };
-get("next").onclick = () => { pause(); current += 1; render(); };
-get("seek").oninput = event => { pause(); current = Number(event.target.value); render(); };
-get("speed").onchange = () => { if (interval !== null) play(); };
-
-try {
-  replay = JSON.parse(get("replay-data").textContent);
-  render();
-  get("play").disabled = false;
-  get("seek").disabled = false;
-  for (const button of viewButtons.values()) button.disabled = false;
-} catch (error) {
-  console.error("Could not render embedded replay", error);
-  get("time").textContent = "载入失败";
-  get("status").textContent = "回放暂时无法显示，请刷新重试。";
-  get("status").classList.add("error");
+if(ctx && frames.length){
+  refresh();draw();get("play").disabled=false;get("seek").disabled=false;
+} else {
+  get("time").textContent="无法播放";
+  get("status").textContent="当前浏览器无法绘制小镇画面。";
 }
 </script>
 </body></html>
