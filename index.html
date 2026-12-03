@@ -1,39 +1,52 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="观看六位虚拟居民在河岸小镇的生活回放，了解智脑的自主行为研究。">
-<title>智脑实验小镇</title>
+<meta name="description" content="Watch six virtual residents in a riverside town and explore ZhiNao’s research on autonomous behavior.">
+<title>ZhiNao Experimental Town</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101a17;color:#f4f0df;font:1rem/1.75 system-ui,sans-serif}main{width:min(1180px,100%);margin:auto;padding:clamp(1rem,4vw,3rem)}header{display:flex;justify-content:space-between;gap:1rem;align-items:end;flex-wrap:wrap;margin-bottom:1.2rem}h1,h2,p{margin:0}h1{font-size:clamp(2.1rem,6vw,4rem);line-height:1.12;letter-spacing:.02em}h2{font-size:clamp(1.2rem,3vw,1.65rem);line-height:1.3}.kicker{color:#b7d49e;letter-spacing:.12em;font-size:.9rem;margin-bottom:.35rem}.subtitle,.caption{color:#c0cabb}.subtitle{margin-top:.45rem}.clock{font-size:1.25rem;font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums}.player{border:1px solid #455b50;border-radius:1rem;overflow:hidden;background:#1b2a24}.screen{position:relative;background:#294436;overflow:hidden}.screen canvas{display:block;width:100%;height:auto;aspect-ratio:12/7}.scene-note{position:absolute;top:.55rem;left:.55rem;pointer-events:none;padding:.17rem .55rem;background:#12241de8;color:#f8f2df;border-radius:.4rem;font-size:.86rem}.controls{display:grid;gap:.7rem;padding:.8rem 1rem 1rem}.row,.buttons{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}.row{justify-content:space-between}.timeline{display:flex;gap:.75rem;align-items:center}.timeline input{width:100%;min-width:4rem;accent-color:#eec27b}.caption{font-size:.89rem}.caption span{white-space:nowrap}.subtitle,#status,#person-caption{min-height:1.5em}button,select{background:#273c32;border:1px solid #587464;border-radius:.4rem;color:inherit;font:inherit;line-height:1.25;padding:.4rem .6rem;cursor:pointer}button[aria-pressed=true],#play{background:#eec27b;color:#242117;border-color:#eec27b;font-weight:750}button:disabled{opacity:.55;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #eec27b;outline-offset:2px}.story{max-width:740px;margin:clamp(2rem,7vw,5rem) auto 1rem}.story p{color:#dfdfd0;margin:.8rem 0}.story>p:first-child{font-size:1.14rem}.story h2{margin-top:2rem}.story strong{color:#fff5dc}.key{color:#aadcaa}.mood{color:#ffc6a4}.error{color:#ffd68e}@media(max-width:550px){.screen canvas{aspect-ratio:12/8;object-fit:fill}.row{align-items:flex-start}.timeline{gap:.4rem}.caption{font-size:.82rem}}
+.lang{display:flex;gap:.35rem;align-items:center}.heading-tools{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center}.lang button{min-width:4.4rem}.timeline>span{white-space:nowrap}[hidden]{display:none!important}
 </style>
 </head>
 <body><main>
 <header>
-  <div><p class="kicker">S1-01 · 六人历史回放</p><h1>智脑实验小镇</h1><p class="subtitle">沿着河岸，看看六位居民怎样度过一天。</p></div>
-  <time class="clock" id="time">正在载入</time>
+  <div><p class="kicker" data-zh="S1-01 · 六人历史回放">S1-01 · Six-resident archive replay</p><h1 data-zh="智脑实验小镇">ZhiNao Experimental Town</h1><p class="subtitle" data-zh="沿着河岸，看看六位居民怎样度过一天。">Spend a day with six residents in a riverside town.</p></div>
+  <div class="heading-tools"><time class="clock" id="time">Loading</time><div class="lang" role="group" aria-label="Language"><button id="lang-en" type="button" lang="en" aria-pressed="true">English</button><button id="lang-zh" type="button" lang="zh-CN" aria-pressed="false">中文</button></div></div>
 </header>
-<section class="player" aria-label="六人小镇游戏画面">
+<section class="player" aria-label="Six-resident town replay" data-aria-zh="六人小镇游戏画面">
   <div class="screen">
-    <canvas id="scene" width="1200" height="700">此浏览器不支持小镇画面。</canvas>
-    <span class="scene-note">游戏画面 · 档案重现</span>
+    <canvas id="scene" width="1200" height="700" data-zh="此浏览器不支持小镇画面。">Your browser does not support the town scene.</canvas>
+    <span class="scene-note" data-zh="游戏画面 · 档案重现">Animated archive replay</span>
   </div>
   <div class="controls">
     <div class="row"><div class="buttons">
-      <button id="play" type="button" disabled>播放</button>
-      <button id="wide" type="button" aria-pressed="true">全景</button>
-      <button id="street" type="button" aria-pressed="false">街道</button>
-      <label>视角 <select id="resident"><option value="">全镇</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></label>
+      <button id="play" type="button" disabled>Play</button>
+      <button id="wide" type="button" aria-pressed="true" data-zh="全景">Overview</button>
+      <button id="street" type="button" aria-pressed="false" data-zh="街道">Street view</button>
+      <label><span data-zh="视角">Follow</span> <select id="resident"><option value="" data-zh="全镇">Whole town</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></label>
     </div><div class="buttons">
-      <button id="back" type="button" disabled>上一帧</button><button id="next" type="button" disabled>下一帧</button>
-      <label>速度 <select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+      <button id="back" type="button" data-zh="上一帧" disabled>Previous</button><button id="next" type="button" data-zh="下一帧" disabled>Next</button>
+      <label><span data-zh="速度">Speed</span> <select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
     </div></div>
-    <div class="timeline"><span>14:00</span><input id="seek" type="range" min="0" max="47" value="0" aria-label="回放进度" disabled><span>次日 13:30</span></div>
-    <div class="row caption"><span id="status" role="status"></span><span id="person-caption"></span><span><b class="key">健康</b> 0–100 · <b class="mood">情绪</b> −100–+100</span></div>
+    <div class="timeline"><span>14:00</span><input id="seek" type="range" min="0" max="47" value="0" aria-label="Replay timeline" data-aria-zh="回放进度" disabled><span data-zh="次日 13:30">Next day 13:30</span></div>
+    <div class="row caption"><span id="status" role="status"></span><span id="person-caption"></span><span><b class="key" data-zh="健康">Health</b> 0–100 · <b class="mood" data-zh="情绪">Mood</b> −100–+100</span></div>
   </div>
 </section>
-<article class="story" aria-label="关于智脑实验小镇">
+<article class="story" id="story-en" lang="en" aria-label="About ZhiNao Experimental Town">
+  <p><strong>ZhiNao Experimental Town was built to study autonomous behavior in virtual people. It is also a research testbed for ZhiNao’s pursuit of artificial general intelligence (AGI).</strong> Six virtual residents live, work, and interact in the same riverside town. When each resident has their own bodily and mental processes and life experiences, how do they decide what to do next? How does a new experience change their judgment?</p>
+  <h2>How is this different from scripted game characters?</h2>
+  <p><strong>The difference lies in what is programmed: the specific behavior, or the process that produces it.</strong> A scripted character could be told to go to the restaurant at lunchtime. In ZhiNao Experimental Town, the designers define how residents perceive their surroundings, develop needs, remember experiences, anticipate consequences, and weigh options. Each resident decides whether and when to go based on their physical state, what they actually know, and what they have experienced.</p>
+  <p>At the same mealtime, one resident may not be hungry. Another may be hungry but remember going to the restaurant at that hour and finding no food. The same moment presents different circumstances to each of them. One might keep working, another might set off to find food, and another might hesitate. The world determines what actually happens: whether the restaurant is open, whether food is still available, and whether the resident gets to eat. An unsuccessful trip can inform their next decision.</p>
+  <h2>Why build a town for ZhiNao?</h2>
+  <p><strong>The town lets us test ZhiNao against the continuing demands of everyday life.</strong> A route a resident took, someone they met, or a remark they heard clearly today can influence what they choose tomorrow. We can trace what a resident perceived, how they weighed their options, what they chose, what actually happened, and whether it changed their next judgment.</p>
+  <p>This is what the town contributes to ZhiNao’s AGI research. Perception, memory, prediction, learning, and action can be studied together in a world that keeps changing. The current six-resident instance incorporates predictions about the consequences of some daily actions, and experiences from everyday interactions can influence expectations for later conversations. Longer-term learning, changes in relationships, and the emergence of new behavior remain under study.</p>
+  <h2>What can you see here?</h2>
+  <p>The first public version shows a <strong>historical replay from the six-resident town</strong>. Switch between the overview and street view, follow one resident along the timeline, or go back to the same moment to see what the others were doing. The two bars above each resident show their health and mood at that moment. You choose whom to observe. The decisions shown came from the residents’ bodily and mental processes during the simulation.</p>
+  <p class="caption">The scene is reconstructed from archived locations and actions. Movement between frames connects the recorded moments.</p>
+</article>
+<article class="story" id="story-zh" lang="zh-CN" aria-label="关于智脑实验小镇" hidden>
   <p><strong>智脑实验小镇是为研究虚拟人的自主行为而建立的，也是智脑迈向通用人工智能（AGI）的实验基地。</strong>六位虚拟居民在同一个河岸小镇生活、工作和交往。我们想观察的是：当每位居民拥有自己的身心机制和生活经历，他会怎样决定下一步做什么，又会怎样因新的经历改变判断？</p>
   <h2>它和游戏中的脚本式角色有什么区别？</h2>
   <p><strong>区别在于，程序规定的是具体行为，还是行为怎样产生。</strong>脚本式角色可以被直接设定为「到了饭点就去饭店」。在智脑实验小镇，设计者定义居民怎样感知、产生需要、记住经历、估计后果和权衡选项。去不去饭店、什么时候去，由居民根据当时的身体状态、实际知道的情况和过去的经历作出选择。</p>
@@ -69,6 +82,40 @@ const trees = [[9,18,1.2],[19,14,1.1],[34,13,.85],[58,15,1.2],[81,19,1],[87,28,1
 let index = 0, selected = "", camera = "wide", playing = false, start = 0;
 let fraction = 0, request = 0;
 let zoom = 1, targetX = 50, targetY = 46;
+
+const placesEn={"住家":"Homes","公司":"Office","饭店":"Restaurant","公园":"Park","广场":"Square"};
+const actionsEn={
+  "暂无记录":"No recorded action","睡眠中":"Asleep","用餐":"Eating","在家用餐":"Eating at home",
+  "前往饭店":"Heading to the restaurant","回家用餐":"Heading home to eat",
+  "回家休息":"Heading home to rest","前往交谈":"Going to talk",
+  "前往散步":"Setting out for a walk","前往公司":"Heading to the office","交谈":"Talking",
+  "入睡":"Falling asleep","醒来":"Waking up","散步":"Walking","工作":"Working"
+};
+let zh=false;
+const words=(en,cn)=>zh?cn:en;
+const textLabels=[...document.querySelectorAll("[data-zh]")].map(node=>[node,node.textContent]);
+const ariaLabels=[...document.querySelectorAll("[data-aria-zh]")].map(node=>[node,node.getAttribute("aria-label")]);
+function setLanguage(useChinese,updateUrl=false){
+  zh=useChinese;
+  document.documentElement.lang=words("en","zh-CN");
+  document.title=words("ZhiNao Experimental Town","智脑实验小镇");
+  document.querySelector('meta[name="description"]').content=words(
+    "Watch six virtual residents in a riverside town and explore ZhiNao’s research on autonomous behavior.",
+    "观看六位虚拟居民在河岸小镇的生活回放，了解智脑的自主行为研究。");
+  for(const [node,en] of textLabels)node.textContent=words(en,node.dataset.zh);
+  for(const [node,en] of ariaLabels)node.setAttribute("aria-label",words(en,node.dataset.ariaZh));
+  get("lang-en").setAttribute("aria-pressed",String(!zh));
+  get("lang-zh").setAttribute("aria-pressed",String(zh));
+  get("story-en").hidden=zh;get("story-zh").hidden=!zh;
+  get("play").textContent=playing?words("Pause","暂停"):words("Play","播放");
+  if(ctx && frames.length){refresh();draw();}
+  else {get("time").textContent=words("Unavailable","无法播放");get("status").textContent=words("Your browser cannot render the town scene.","当前浏览器无法绘制小镇画面。");}
+  if(updateUrl && /^https?:$/.test(location.protocol)){
+    const url=new URL(location.href);
+    if(zh)url.searchParams.set("lang","zh");else url.searchParams.delete("lang");
+    history.replaceState(null,"",url);
+  }
+}
 
 function point(x,y,z=0) {
   const sx = (x-targetX)*9.2 - (y-targetY)*3.95;
@@ -205,21 +252,21 @@ function draw(t=0) {
   ];
   layers.sort((a,b)=>a.z-b.z).forEach(layer=>layer.draw());
   if(dark){ctx.fillStyle="#172c5822";ctx.fillRect(0,0,1200,700);}
-  for(const [place,p] of Object.entries(places))label(place,p.x,p.y+10);
+  for(const [place,p] of Object.entries(places))label(zh?place:placesEn[place],p.x,p.y+10);
 }
 function refresh() {
   const frame=frames[index], p=frame.people.find(row=>row.name===selected);
   const clock=[Math.floor(frame.minute/60),frame.minute%60].map(v=>String(v).padStart(2,"0")).join(":");
-  get("time").textContent=(frame.day===frames[0].day?"":"次日 ")+clock;
-  get("status").textContent="第 "+(index+1)+" / "+frames.length+" 帧 · 档案 "+frame.frame;
-  get("person-caption").textContent=p?"居民 "+p.name+" · "+p.place+" · "+p.action+" · 健康 "+p.health+" · 情绪 "+p.mood:"";
+  get("time").textContent=(frame.day===frames[0].day?"":words("Next day ","次日 "))+clock;
+  get("status").textContent=words("Frame "+(index+1)+" / "+frames.length+" · Archive "+frame.frame,"第 "+(index+1)+" / "+frames.length+" 帧 · 档案 "+frame.frame);
+  get("person-caption").textContent=p?words("Resident "+p.name+" · "+placesEn[p.place]+" · "+actionsEn[p.action]+" · Health "+p.health+" · Mood "+p.mood,"居民 "+p.name+" · "+p.place+" · "+p.action+" · 健康 "+p.health+" · 情绪 "+p.mood):"";
   get("seek").value=index;
   get("back").disabled=index===0;
   get("next").disabled=index===frames.length-1;
 }
 function pause(){
   playing=false;cancelAnimationFrame(request);fraction=0;
-  get("play").textContent="播放";draw();
+  get("play").textContent=words("Play","播放");draw();
 }
 function seek(i) {
   index=Math.max(0,Math.min(frames.length-1,i));fraction=0;
@@ -250,14 +297,12 @@ get("speed").onchange=()=>{start=0;fraction=0;};
 get("play").onclick=()=>{
   if(playing){pause();return;}
   if(index===frames.length-1)seek(0);
-  playing=true;start=0;get("play").textContent="暂停";
+  playing=true;start=0;get("play").textContent=words("Pause","暂停");
   request=requestAnimationFrame(tick);
 };
-if(ctx && frames.length){
-  refresh();draw();get("play").disabled=false;get("seek").disabled=false;
-} else {
-  get("time").textContent="无法播放";
-  get("status").textContent="当前浏览器无法绘制小镇画面。";
-}
+get("lang-en").onclick=()=>setLanguage(false,true);
+get("lang-zh").onclick=()=>setLanguage(true,true);
+if(ctx && frames.length){get("play").disabled=false;get("seek").disabled=false;}
+setLanguage(new URLSearchParams(location.search).get("lang")==="zh");
 </script>
 </body></html>
