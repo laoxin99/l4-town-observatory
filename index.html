@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="观看 S1-01 六人小镇的历史回放。">
+  <title>六人小镇观察站</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#101c19;color:#eff6e9;font:1rem/1.5 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:clamp(1rem,4vw,3rem)}h1,h2,p{margin:0}header{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-bottom:1.4rem}h1{font-size:clamp(1.85rem,5vw,3rem);line-height:1.15}.meta{color:#b6cab9;margin-top:.4rem}.label{color:#b4edb8;font-size:.9rem;letter-spacing:.1em;margin-bottom:.35rem}time{font-variant-numeric:tabular-nums;font-size:1.2rem;font-weight:700}.layout{display:grid;grid-template-columns:1.45fr 1fr;gap:1rem}.panel{background:#192822;border:1px solid #3b5146;border-radius:1rem;padding:1rem;min-width:0}h2{font-size:1.14rem;margin-bottom:.7rem}.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;background:#22382c;padding:.55rem;border-radius:.7rem}.place{min-height:7rem;background:#293f33;border:1px solid #496551;border-radius:.55rem;padding:.45rem;min-width:0}.place strong{display:block;color:#d3e8d3}.place[data-place="广场"]{grid-column:span 2}.tokens{display:flex;flex-wrap:wrap;gap:.25rem;margin-top:.35rem}.tokens button{min-width:2rem;padding:.25rem .4rem;background:#cbecd1;color:#102018;font-weight:800}.tokens .chosen{background:#ffd68e}.controls{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap;margin-top:1rem}.nav{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.7rem}button,select{font:inherit;color:inherit;background:#293e33;border:1px solid #567661;border-radius:.4rem;padding:.4rem .6rem;cursor:pointer}button[aria-pressed="true"]{background:#b4edb8;color:#142119}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:2px solid #ffd68e;outline-offset:2px}input[type="range"]{width:100%;margin:.75rem 0 0;accent-color:#b4edb8}.person{border-top:1px solid #3b5146;padding:.45rem 0}.person b{display:block}.person p{color:#c0d2c3;font-size:.9rem}.meters{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.metric{font-size:.85rem}.track{display:block;background:#344a3c;height:.36rem;border-radius:1rem;overflow:hidden}.track i{display:block;height:100%;background:#b4edb8}.track.mood i{background:#ffb594}.legend{font-size:.86rem;color:#c0d2c3;margin-top:.75rem}.error{color:#ffd68e}@media(max-width:720px){.layout{grid-template-columns:1fr}.place{min-height:5rem}}
+  </style>
+  <script src="viewer.js" defer></script>
+</head>
+<body><main>
+  <header><div><p class="label">S1-01 · 历史回放</p><h1>六人小镇观察站</h1><p class="meta">从模拟 14:00 到次日 13:30</p></div><time id="time">正在载入</time></header>
+  <div class="layout">
+    <section class="panel" aria-labelledby="map-title">
+      <h2 id="map-title">小镇示意图</h2>
+      <div class="map" id="map"></div>
+      <div class="controls">
+        <button id="play" disabled>播放</button><button id="back" aria-label="上一帧" disabled>上一帧</button><button id="next" aria-label="下一帧" disabled>下一帧</button>
+        <label>速度 <select id="speed"><option value="1100">1×</option><option value="550">2×</option><option value="275">4×</option></select></label>
+      </div>
+      <input id="seek" type="range" min="0" max="47" value="0" aria-label="回放进度" disabled>
+      <p id="status" class="legend" role="status"></p>
+    </section>
+    <section class="panel" aria-labelledby="people-title">
+      <h2 id="people-title">居民视角</h2><div class="nav" id="views"></div><div id="people"></div>
+      <p class="legend">健康为 0 至 100，情绪为 −100 至 +100。视角与回放速度只影响当前页面。</p>
+    </section>
+  </div>
+</main></body></html>
