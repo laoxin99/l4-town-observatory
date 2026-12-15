@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZhiNao Town | Seven-resident replay</title>
+  <meta name="description" content="Replay a day in the seven-resident ZhiNao Town research environment.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    #language { margin-inline-start: auto; }
+    .replay-page { padding-block: 2.3rem 3rem; }
+    .replay-page h1 { font-size: clamp(2rem, 4vw, 3.35rem); }
+    .replay-page p { margin-block: .6rem; color: var(--muted); }
+    .replay-stage { max-width: 940px; margin-top: 1.4rem; }
+    .replay-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin-bottom: .75rem; }
+    .replay-controls button { font-family: inherit; background: var(--paper-light); color: var(--ink); cursor: pointer; }
+    .replay-controls button[aria-pressed="true"] { background: var(--deep); color: white; }
+    .replay-controls button:disabled { cursor: default; opacity: .55; }
+    .replay-stage video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--deep); border-radius: .55rem; }
+    .replay-page .archive-link { display: inline-block; margin-top: 1rem; }
+  </style>
+  <script src="replay.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap navigation">
+      <a class="brand" id="research" href="./">ZhiNao Town Research</a>
+      <a id="language" class="language" href="?lang=zh" lang="zh-CN" hreflang="zh-CN">中文</a>
+    </div>
+  </header>
+  <main class="wrap replay-page">
+    <h1 id="title">Seven-resident town replay</h1>
+    <p id="description">A 24-second replay of 48 consecutive frames from the main research run, frames 16,693–16,740.</p>
+    <div class="replay-stage">
+      <div class="replay-controls" id="views" role="group" aria-label="Camera views">
+        <button class="button" id="overview" type="button" aria-pressed="true">Town overview</button>
+        <button class="button" id="street" type="button" aria-pressed="false">Street view</button>
+        <button class="button" id="previous" type="button" disabled>Previous frame</button>
+        <button class="button" id="next" type="button" disabled>Next frame</button>
+      </div>
+      <video id="player" controls playsinline preload="metadata" poster="ecology-town.webp" src="ecology-replay-overview.mp4" aria-label="Seven-resident town replay"></video>
+      <p id="instructions">Use the player controls to pause or seek. Both cameras show the same recorded period.</p>
+      <p id="error" role="status" hidden></p>
+      <p id="source-note">The 3D scene renders the residents’ recorded locations and actions.</p>
+    </div>
+    <a class="archive-link" id="archive" href="../">Open the earlier six-resident interactive replay</a>
+  </main>
+</body>
+</html>
