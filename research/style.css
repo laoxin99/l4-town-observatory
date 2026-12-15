@@ -43,7 +43,7 @@ h1 em { color: var(--leaf); font-weight: 500; }
 .primary { background: var(--deep); color: white; border-color: var(--deep); }
 .primary:hover { background: var(--leaf); }
 .hero-image { overflow: hidden; background: var(--paper-light); border: 1px solid var(--line); border-radius: .75rem; box-shadow: 0 16px 36px #193a2414; }
-.hero-image img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.hero-image img { display: block; width: 100%; height: auto; }
 .hero-image figcaption { padding: .85rem 1rem; font-size: .82rem; color: var(--muted); }
 
 .baseline { background: var(--deep); color: #fffef4; padding-block: 1.7rem 1.4rem; }
@@ -99,7 +99,6 @@ footer { display: flex; align-items: baseline; justify-content: space-between; f
   .navigation nav { grid-column: 1 / -1; grid-row: 2; margin: 0; gap: 1rem; }
   .language { grid-column: 2; grid-row: 1; }
   .hero { grid-template-columns: 1fr; padding-block: 2.35rem; }
-  .hero-image img { aspect-ratio: 16 / 9; }
   .stats > div { padding-inline: .65rem; }
   .stats > div:last-child { padding-inline-end: 0; }
   .stats dd { font-size: .77rem; }
