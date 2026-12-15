@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZhiNao Town | Artificial Life Research</title>
+  <meta name="description" content="Explore ZhiNao Town’s experiments, resident architecture, and evidence on learning through lived experience.">
+  <link rel="alternate" hreflang="en" href="./">
+  <link rel="alternate" hreflang="zh-CN" href="zh.html">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to research</a>
+  <header class="site-header">
+    <div class="wrap navigation">
+      <a class="brand" href="#main">ZhiNao Town</a>
+      <nav aria-label="Research navigation">
+        <a href="#experiments">Experiments</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#evidence">Evidence</a>
+      </nav>
+      <a class="language" lang="zh-CN" hreflang="zh-CN" href="zh.html">中文</a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="wrap hero" aria-labelledby="question">
+      <div class="hero-text">
+        <p class="kicker">Artificial life research</p>
+        <h1 id="question">One foundation model.<br>Different lives.<br><em>Different intelligence?</em></h1>
+        <p class="intro">I created ZhiNao from my published theory of Human Response Mechanisms to investigate a path toward AGI through the development of artificial life. ZhiNao Town asks whether residents with a shared starting model, living different lives, can develop distinct and reusable abilities.</p>
+        <div class="actions">
+          <a class="button primary" href="#experiments">View experiments</a>
+          <a class="button secondary" href="../">Play the town replay <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <figure class="hero-image">
+        <img src="town.webp" width="1280" height="578" alt="A riverside virtual town with houses, lanes, fields, and digital residents">
+        <figcaption>Frame from the public six-resident archive replay. The current seven-resident research baseline is a later environment.</figcaption>
+      </figure>
+    </section>
+    <section class="baseline">
+      <div class="wrap">
+        <dl class="stats">
+          <div><dt>7</dt><dd>residents in the main research environment</dd></div>
+          <div><dt>16,740</dt><dd>completed frames in the main research run</dd></div>
+          <div><dt>3</dt><dd>quantitative case studies from separate branches</dd></div>
+        </dl>
+        <p>Each resident has a body, needs, memory, and personal history. The main run is held at its recorded baseline. Experimental branches are tracked separately.</p>
+      </div>
+    </section>
+    <section class="wrap section" id="experiments">
+      <div class="section-heading">
+        <h2>What changed in the experiments?</h2>
+        <p>We compare branches from the same starting point and measure what actually happened in the simulated world.</p>
+      </div>
+      <div class="case-grid">
+        <article class="case" id="case-01">
+          <h3>Food access</h3>
+          <p class="metric"><strong>33.3%</strong><span>shorter time to eating after the cover was open</span></p>
+          <dl class="measurements">
+            <div><dt>After opening</dt><dd>3 → 2 rounds</dd></div>
+            <div><dt>Including opening</dt><dd>4 → 3 rounds</dd></div>
+          </dl>
+          <p>From the same post-opening checkpoint, keeping one stored food-handling pattern available led to a meal one round earlier. Both branches ate the same amount.</p>
+          <p class="scope">One paired case. The 33.3% applies to the post-opening interval. The full event took 25% fewer rounds.</p>
+        </article>
+        <article class="case" id="case-02">
+          <h3>Combining behaviors</h3>
+          <p class="metric"><strong>25%</strong><span>lower pre-action hunger burden</span></p>
+          <dl class="measurements">
+            <div><dt>Hunger points × rounds</dt><dd>396 → 297</dd></div>
+            <div><dt>Time to eating</dt><dd>4 → 3 rounds</dd></div>
+          </dl>
+          <p>In a four-branch test, one stored pattern opened a food cover and made a second pattern applicable. With both available, the resident ate sooner. Opening the cover alone did not shorten the time to eating.</p>
+          <p class="scope">One checkpoint and food-box instance. The combined branch used one more outward action than the branch with both patterns disabled.</p>
+        </article>
+        <article class="case" id="case-03">
+          <h3>Material delivery</h3>
+          <p class="metric"><strong>18.87%</strong><span>shorter average wait per order</span></p>
+          <dl class="measurements">
+            <div><dt>Simulated minutes</dt><dd>397.5 → 322.5</dd></div>
+            <div><dt>Orders delivered</dt><dd>3/4 → 4/4</dd></div>
+          </dl>
+          <p>In four historical test orders across two scenario families, enabling a frozen conditional procedure improved delivery compared with the same setup with the procedure disabled. Undelivered orders were counted up to their deadlines.</p>
+          <p class="scope">This measures the contribution of an existing procedure in a historical six-resident setup. Its full learning origin and transfer to the seven-resident baseline remain unverified.</p>
+        </article>
+      </div>
+      <a class="text-link" href="#evidence">Read the evidence <span aria-hidden="true">↓</span></a>
+    </section>
+    <section class="architecture section" id="architecture">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2>How a resident acts</h2>
+          <p>The experimental architecture links each resident’s own circumstances and experience to the consequences of an actual action.</p>
+        </div>
+        <ol class="flow">
+          <li><h3>Observe</h3><p>The world supplies locally visible events. Each resident brings their own body, needs, and memory.</p></li>
+          <li><h3>Consider</h3><p>The resident uses past experience to forecast possible consequences. Model-assisted reflection can contribute a hypothesis or a comparison.</p></li>
+          <li><h3>Choose</h3><p>The resident’s action mechanism checks what is available and decides which action to attempt.</p></li>
+          <li><h3>Experience</h3><p>The world resolves the attempt. Its outcome becomes personal evidence that can inform a later decision.</p></li>
+        </ol>
+        <p class="architecture-note">The architecture supports comparisons with a fixed base model. The historical experiments used different setups, and the question of divergence under one fixed foundation model remains open.</p>
+      </div>
+    </section>
+    <section class="wrap section" id="evidence">
+      <div class="section-heading">
+        <h2>Evidence you can inspect</h2>
+        <p>The public dataset gives aggregate values, comparison conditions, and scope for the three quantitative cases. You can recalculate each percentage from the paired values.</p>
+      </div>
+      <a class="button primary download" href="evidence.csv" download>Download experiment data (.csv) <span aria-hidden="true">↓</span></a>
+      <div class="evidence-list">
+        <article><h3>Persistence and reuse</h3><p>A stored cover-opening pattern survived cold reload and supported an actual action in another food-box instance. The report identifies the decision basis in that action. Long-term transfer remains open.</p></article>
+        <article><h3>Revising a belief</h3><p>In an isolated work-order study, a resident’s model-assisted reasoning correctly carried forward a corrected distinction when new feedback arrived. The trace for that observation did not establish that the revision improved a subsequent action.</p></article>
+        <article><h3>A negative comparison</h3><p>In a household meal decision, removing one direct contribution from past experience left the top-ranked action unchanged. That check ended before world settlement, so it measured the proposed decision only.</p></article>
+      </div>
+      <p class="source">Evidence basis: project experiment reports and recorded simulation outcomes. The spreadsheet contains public aggregates. The six-resident replay documents a separate historical run.</p>
+    </section>
+    <section class="next">
+      <div class="wrap">
+        <h2>What we need to test next</h2>
+        <p>Start matched residents from equivalent checkpoints with the same frozen foundation model. Vary their opportunities to gain experience, then compare their actual choices and outcomes in new situations. This would test whether the residents’ own learning explains durable improvements and differences between them.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>Research summary · December 15, 2026</span>
+    <a href="../">Play the town replay <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,7 @@
+﻿case_id,case_en,case_zh,measure_en,measure_zh,unit,comparison,with_pattern,reduction_percent,comparison_en,comparison_zh
+01,Food access,获得食物,Time from the common post-opening checkpoint to eating,从共同开罩后检查点到实际进食的用时,rounds,3,2,33.33,Same checkpoint with one stored pattern available or unavailable,同一检查点对照一项已有模式的可用与不可用
+01,Food access,获得食物,Full event including opening the cover,计入开罩的完整取食事件用时,rounds,4,3,25.00,Same pair with the shared opening round counted in both branches,同一配对的两支都计入共同开罩回合
+02,Combining behaviors,组合行为模式,Cumulative pre-action hunger,行动前累积饥饿负担,hunger-point rounds,396,297,25.00,Neither of two stored patterns available versus both available in one four-branch test,同一四分支实验中比较两项模式均不可用和均可用
+02,Combining behaviors,组合行为模式,Time to eating,到实际进食的用时,rounds,4,3,25.00,Neither of two stored patterns available versus both available in one four-branch test,同一四分支实验中比较两项模式均不可用和均可用
+03,Material delivery,交付物料,Average order wait capped at the deadline,平均每单等待时间且未交付计至截止,simulated minutes,397.5,322.5,18.87,Four historical orders across two families with the same setup and the frozen procedure disabled or enabled,两个情境族的四笔历史订单在相同配置下关闭或启用冻结流程
+03,Material delivery,交付物料,Orders delivered,完成交付的订单数,orders out of four,3,4,,Four historical orders across two families with the same setup and the frozen procedure disabled or enabled,两个情境族的四笔历史订单在相同配置下关闭或启用冻结流程

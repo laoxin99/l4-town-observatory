@@ -7,13 +7,13 @@
 <title>ZhiNao Experimental Town</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101a17;color:#f4f0df;font:1rem/1.75 system-ui,sans-serif}main{width:min(1180px,100%);margin:auto;padding:clamp(1rem,4vw,3rem)}header{display:flex;justify-content:space-between;gap:1rem;align-items:end;flex-wrap:wrap;margin-bottom:1.2rem}h1,h2,p{margin:0}h1{font-size:clamp(2.1rem,6vw,4rem);line-height:1.12;letter-spacing:.02em}h2{font-size:clamp(1.2rem,3vw,1.65rem);line-height:1.3}.kicker{color:#b7d49e;letter-spacing:.12em;font-size:.9rem;margin-bottom:.35rem}.subtitle,.caption{color:#c0cabb}.subtitle{margin-top:.45rem}.clock{font-size:1.25rem;font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums}.player{border:1px solid #455b50;border-radius:1rem;overflow:hidden;background:#1b2a24}.screen{position:relative;background:#294436;overflow:hidden}.screen canvas{display:block;width:100%;height:auto;aspect-ratio:12/7}.scene-note{position:absolute;top:.55rem;left:.55rem;pointer-events:none;padding:.17rem .55rem;background:#12241de8;color:#f8f2df;border-radius:.4rem;font-size:.86rem}.controls{display:grid;gap:.7rem;padding:.8rem 1rem 1rem}.row,.buttons{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}.row{justify-content:space-between}.timeline{display:flex;gap:.75rem;align-items:center}.timeline input{width:100%;min-width:4rem;accent-color:#eec27b}.caption{font-size:.89rem}.caption span{white-space:nowrap}.subtitle,#status,#person-caption{min-height:1.5em}button,select{background:#273c32;border:1px solid #587464;border-radius:.4rem;color:inherit;font:inherit;line-height:1.25;padding:.4rem .6rem;cursor:pointer}button[aria-pressed=true],#play{background:#eec27b;color:#242117;border-color:#eec27b;font-weight:750}button:disabled{opacity:.55;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #eec27b;outline-offset:2px}.story{max-width:740px;margin:clamp(2rem,7vw,5rem) auto 1rem}.story p{color:#dfdfd0;margin:.8rem 0}.story>p:first-child{font-size:1.14rem}.story h2{margin-top:2rem}.story strong{color:#fff5dc}.key{color:#aadcaa}.mood{color:#ffc6a4}.error{color:#ffd68e}@media(max-width:550px){.screen canvas{aspect-ratio:12/8;object-fit:fill}.row{align-items:flex-start}.timeline{gap:.4rem}.caption{font-size:.82rem}}
-.lang{display:flex;gap:.35rem;align-items:center}.heading-tools{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center}.lang button{min-width:4.4rem}.timeline>span{white-space:nowrap}[hidden]{display:none!important}
+.lang{display:flex;gap:.35rem;align-items:center}.heading-tools{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center}.lang button{min-width:4.4rem}.research-link{font-weight:700;color:inherit;text-underline-offset:.2em}.timeline>span{white-space:nowrap}[hidden]{display:none!important}
 </style>
 </head>
 <body><main>
 <header>
   <div><p class="kicker" data-zh="S1-01 · 六人历史回放">S1-01 · Six-resident archive replay</p><h1 data-zh="智脑实验小镇">ZhiNao Experimental Town</h1><p class="subtitle" data-zh="沿着河岸，看看六位居民怎样度过一天。">Spend a day with six residents in a riverside town.</p></div>
-  <div class="heading-tools"><time class="clock" id="time">Loading</time><div class="lang" role="group" aria-label="Language"><button id="lang-en" type="button" lang="en" aria-pressed="true">English</button><button id="lang-zh" type="button" lang="zh-CN" aria-pressed="false">中文</button></div></div>
+  <div class="heading-tools"><a class="research-link" id="research-link" href="./research/" data-zh="科研主页">Research project</a><time class="clock" id="time">Loading</time><div class="lang" role="group" aria-label="Language"><button id="lang-en" type="button" lang="en" aria-pressed="true">English</button><button id="lang-zh" type="button" lang="zh-CN" aria-pressed="false">中文</button></div></div>
 </header>
 <section class="player" aria-label="Six-resident town replay" data-aria-zh="六人小镇游戏画面">
   <div class="screen">
@@ -103,6 +103,7 @@ function setLanguage(useChinese,updateUrl=false){
     "Watch six virtual residents in a riverside town and explore ZhiNao’s research on autonomous behavior.",
     "观看六位虚拟居民在河岸小镇的生活回放，了解智脑的自主行为研究。");
   for(const [node,en] of textLabels)node.textContent=words(en,node.dataset.zh);
+  get("research-link").href=words("./research/","./research/zh.html");
   for(const [node,en] of ariaLabels)node.setAttribute("aria-label",words(en,node.dataset.ariaZh));
   get("lang-en").setAttribute("aria-pressed",String(!zh));
   get("lang-zh").setAttribute("aria-pressed",String(zh));
