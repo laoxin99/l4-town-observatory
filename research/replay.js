@@ -12,6 +12,7 @@ if (chinese) {
   document.title = "智脑小镇｜七人主线回放";
   const labels = {
     research: "智脑小镇科研主页",
+    home: "返回主页",
     language: "English",
     title: "七人全生态小镇回放",
     description: "用 24 秒回看科研主线的 48 帧连续记录，第 16,693 至 16,740 帧。",
@@ -31,6 +32,7 @@ if (chinese) {
   language.lang = "en";
   language.hreflang = "en";
   document.getElementById("research").href = "zh.html";
+  document.getElementById("home").href = "https://laoxin99.github.io/index-zh.html";
   document.getElementById("archive").href = "../?lang=zh";
   document.getElementById("views").setAttribute("aria-label", "回放控制");
   player.setAttribute("aria-label", "七人全生态小镇回放");
